@@ -8,7 +8,7 @@ same calculator, and also accounts, saved wagers and private predictions.
 The old address [w.ratfr.de](https://w.ratfr.de) redirects to howsure.org and keeps the part of the
 link after `#`, so old shared links still work. It will stay online until at least the end of 2027.
 
-- `site/index.html`: tells visitors about the move and redirects them after 10 seconds
+- `site/index.html`: tells visitors about the move and redirects them after a 30 second countdown
 - `site/sw.js`: removes the service worker and cache of the old app
 
 GitHub Actions publishes `site/` to GitHub Pages on each push to `main`. There is nothing to build.

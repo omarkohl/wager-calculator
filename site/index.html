@@ -158,7 +158,8 @@
             <button id="copy" class="button" type="button">Copy link</button>
           </div>
           <p class="countdown">
-            <span id="status" role="status">We will take you there in 10 seconds.</span>
+            <span id="countdown">We will take you there in <strong id="seconds">30</strong> s.</span>
+            <span id="status" role="status"></span>
             <button id="stay" class="link" type="button">Stay on this page</button>
           </p>
         </div>
@@ -189,10 +190,20 @@
         input.value = link.href = newURL()
       }
 
-      const timer = setTimeout(() => location.replace(newURL()), 10000)
+      // Count against a deadline: browsers slow down timers in background tabs.
+      const deadline = Date.now() + 30000
+      const timer = setInterval(() => {
+        const left = Math.ceil((deadline - Date.now()) / 1000)
+        document.getElementById('seconds').textContent = Math.max(left, 0)
+        if (left <= 0) {
+          clearInterval(timer)
+          location.replace(newURL())
+        }
+      }, 250)
 
       function stop(message) {
-        clearTimeout(timer)
+        clearInterval(timer)
+        document.getElementById('countdown').hidden = true
         stay.hidden = true
         status.textContent = message
       }
