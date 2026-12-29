@@ -3,6 +3,8 @@
 **This project is obsolete. It has moved to [howsure.org](https://howsure.org/)**, which has the
 same calculator, and also accounts, saved wagers and private predictions.
 
+Its source code is at [github.com/omarkohl/howsure.org](https://github.com/omarkohl/howsure.org).
+
 ## What is left here
 
 The old address [w.ratfr.de](https://w.ratfr.de) redirects to howsure.org and keeps the part of the
