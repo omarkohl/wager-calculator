@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wager Calculator has moved to howsure.org</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 36rem;
+        margin: 3rem auto;
+        padding: 0 1rem;
+      }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        font: inherit;
+        padding: 0.5rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      button {
+        font: inherit;
+        padding: 0.4rem 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Wager Calculator has moved to howsure.org</h1>
+      <p>
+        <a href="https://howsure.org/">howsure.org</a> has the same calculator. Your old links still
+        work there.
+      </p>
+      <p>
+        This old address will redirect you for at least one year. Please update your bookmarks and
+        saved links. If you installed the app, install it again from howsure.org.
+      </p>
+
+      <noscript>
+        <p>
+          JavaScript is off. To open an old link, replace <strong>w.ratfr.de</strong> with
+          <strong>howsure.org</strong> in the address bar.
+        </p>
+      </noscript>
+
+      <div id="redirect" hidden>
+        <label for="new-link">Your new link</label>
+        <input id="new-link" type="text" readonly />
+        <div class="actions">
+          <button id="copy" type="button">Copy link</button>
+          <a id="open">Open now</a>
+          <button id="stay" type="button">Stay on this page</button>
+        </div>
+        <p id="status" role="status">You will be redirected in 10 seconds.</p>
+      </div>
+    </main>
+
+    <script>
+      const input = document.getElementById('new-link')
+      const link = document.getElementById('open')
+      const status = document.getElementById('status')
+      const stay = document.getElementById('stay')
+
+      function newURL() {
+        return 'https://howsure.org/' + location.hash
+      }
+
+      function showURL() {
+        input.value = link.href = newURL()
+      }
+
+      const timer = setTimeout(() => location.replace(newURL()), 10000)
+
+      function stop(message) {
+        clearTimeout(timer)
+        stay.hidden = true
+        status.textContent = message
+      }
+
+      stay.addEventListener('click', () => stop('Redirect stopped.'))
+
+      document.getElementById('copy').addEventListener('click', async () => {
+        stop('Redirect stopped.')
+        try {
+          await navigator.clipboard.writeText(input.value)
+          stop('Copied. Redirect stopped.')
+        } catch {
+          input.select()
+          stop('Redirect stopped. Copy the selected link by hand.')
+        }
+      })
+
+      addEventListener('hashchange', showURL)
+      showURL()
+      document.getElementById('redirect').hidden = false
+    </script>
+  </body>
+</html>
